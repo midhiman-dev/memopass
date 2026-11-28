@@ -2,7 +2,7 @@
 
 A single-file, browser-based generator for memorable structured passwords and random passphrases. No application backend, tracking, external runtime libraries or persistent application storage.
 
-**Status:** v1.0 release candidate. Chrome and Edge manual smoke tests reported by the maintainer; automated cross-browser results and wordlist provenance review are pending. Do not treat this as an audited security product.
+**Status:** v1.0 release candidate. Chrome and Edge manual smoke tests reported by the maintainer; Windows 104/104 checks passed, Linux CI green at 5e0d120. Wordlist attribution reviewed; deployment workflow re-verifies the latest commit. Do not treat this as an audited security product.
 
 ## Use locally
 Open `index.html` in a trusted modern browser. Pattern mode starts at Strong; passphrase mode starts at six words. Choose a stronger configuration if the below-60-bit warning appears. Reveal or copy only when necessary. The offline download is a fresh application copy, not a password export. Verify a downloaded copy before use.
@@ -13,7 +13,7 @@ Prefer a trusted password manager and unique, fully random credentials for sensi
 Web Crypto getRandomValues → unbiased rejection sampling → distinct word selection → password/passphrase formatting → estimated entropy → masked output or clipboard. The SHA-256 CSP pins the inline script and stylesheet and restricts resource loading. Entropy is calculated from random choices only (fixed separators, case and chosen words contribute zero). CSP does not establish the trustworthiness of future hosted versions.
 
 ## Development and tests
-Node.js 22+ is required only for development. The application itself is unchanged and has zero runtime dependencies.
+Node.js 22+ is required only for development. The application has zero runtime dependencies.
 
 ```sh
 npm ci
