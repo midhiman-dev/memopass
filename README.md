@@ -16,7 +16,7 @@ Web Crypto getRandomValues → unbiased rejection sampling → distinct word sel
 Node.js 22+ is required only for development. The application itself is unchanged and has zero runtime dependencies.
 
 ```sh
-npm install
+npm ci
 npx playwright install
 # Install branded Chrome/Edge if not already installed:
 npx playwright install chrome msedge
@@ -24,7 +24,7 @@ npm test
 npx playwright show-report
 ```
 
-Use `npx playwright test --project=Firefox` or `npm run test:ui` for focused debugging. On Linux, install browser system dependencies with `npx playwright install --with-deps`. The exact Playwright dependency is pinned; commit an npm-generated package-lock.json before release to make installs reproducible. CI uses npm ci once a lockfile exists.
+Use `npx playwright test --project=Firefox` or `npm run test:ui` for focused debugging. On Linux, install browser system dependencies with `npx playwright install --with-deps`. Playwright and its transitive dependencies are locked in package-lock.json; CI and local setup use npm ci.
 
 See [test plan](docs/VERIFICATION.md), [security model](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Tests use generated synthetic credentials only. Never use a real credential in tests or share reports containing secrets.
 

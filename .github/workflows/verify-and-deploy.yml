@@ -25,19 +25,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install development dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --ignore-scripts
-          else
-            npm install --ignore-scripts --no-audit --no-fund
-          fi
-      - name: Bootstrap lockfile (only until committed)
-        run: |
-          if ! git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
-            echo 'MEMOPASS_LOCK_BEGIN'
-            cat package-lock.json
-            echo 'MEMOPASS_LOCK_END'
-          fi
+        run: npm ci --ignore-scripts
       - name: Static verification
         run: npm run test:static
       - name: Install browser engines and branded browsers
