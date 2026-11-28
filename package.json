@@ -1,0 +1,19 @@
+{
+  "name": "memopass",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "Development-only verification for the standalone MemoPass HTML",
+  "scripts": {
+    "test": "npm run test:static && playwright test",
+    "test:static": "node --test tests/static.test.cjs",
+    "test:ui": "playwright test --ui",
+    "csp:update": "node scripts/csp.cjs --update",
+    "serve": "node scripts/serve.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2"
+  }
+}

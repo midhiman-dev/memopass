@@ -1,0 +1,78 @@
+name: MemoPass verification and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish after licence/provenance, lockfile and acceptance review'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install development dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts
+          else
+            npm install --ignore-scripts --no-audit --no-fund
+          fi
+      - name: Static verification
+        run: npm run test:static
+      - name: Install browser engines and branded browsers
+        run: |
+          npx playwright install --with-deps
+          npx playwright install chrome msedge
+      - name: Cross-browser tests
+        run: npx playwright test
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: memopass-test-report
+          path: playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
+  deploy:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require reproducible lockfile
+        run: test -f package-lock.json
+      - uses: actions/configure-pages@v5
+      - name: Stage only production files
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy verified application
+        id: deployment
+        uses: actions/deploy-pages@v4
